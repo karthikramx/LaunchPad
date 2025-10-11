@@ -161,7 +161,8 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useAuth();
-  data.user.email = user.email;
+  data.user.email = user.email; //TODO: Fix this shitty code
+  data.user.name = user.displayName;
 
   return (
     <Sidebar collapsible="icon" {...props}>

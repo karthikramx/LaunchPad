@@ -8,7 +8,9 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
+  updateProfile,
 } from "firebase/auth";
+import { Spinner } from "@/components/ui/spinner";
 
 const AuthContext = createContext(undefined);
 
@@ -31,16 +33,29 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Expose actions
-  const login = (email, password) =>
+  const login = (email: string, password: string) =>
     signInWithEmailAndPassword(auth, email, password);
-  const signup = (email, password) =>
-    createUserWithEmailAndPassword(auth, email, password);
+  const signup = async (email: string, password: string, name: string) => {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+    const user = userCredential.user;
+    // updating the profile with display name
+    await updateProfile(user, { displayName: name });
+  };
   const logout = () => signOut(auth);
-  const forgotPassword = (email) => {
-    const response = sendPasswordResetEmail(auth, email);
+  const forgotPassword = (email: string) => {
+    sendPasswordResetEmail(auth, email);
   };
   // Only render after hydration and Firebase state ready
-  if (!hydrated || loading) return null; // or a spinner
+  if (!hydrated || loading)
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Spinner className="size-6" />
+      </div>
+    );
 
   return (
     <AuthContext.Provider

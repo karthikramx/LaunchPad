@@ -17,12 +17,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const { signup } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userName, setUserName] = useState("");
+  const router = useRouter();
 
   return (
     <Card {...props}>
@@ -36,12 +38,8 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         <form
           onSubmit={async (e) => {
             e.preventDefault();
-            try {
-              await signup(email, password);
-              console.log("Login Successful");
-            } catch (err) {
-              console.log("login failed:", err);
-            }
+            await signup(email, password, userName);
+            router.push("/");
           }}
         >
           <FieldGroup>
