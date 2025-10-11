@@ -26,6 +26,9 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+
 export function NavUser({
   user,
 }: {
@@ -36,6 +39,8 @@ export function NavUser({
   };
 }) {
   const { isMobile } = useSidebar();
+  const router = useRouter();
+  const { logout } = useAuth();
 
   return (
     <SidebarMenu>
@@ -75,14 +80,14 @@ export function NavUser({
                 </div>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
+            {/* <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <Sparkles />
                 Upgrade to Pro
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
+            <DropdownMenuSeparator /> */}
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheck />
@@ -99,12 +104,20 @@ export function NavUser({
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <LogOut
-                onClick={() => {
-                  console.log("logging out user!");
+              <LogOut />
+              <button
+                onClick={async () => {
+                  try {
+                    await logout();
+                    console.log("Logout Successful");
+                    router.push("/login");
+                  } catch (err) {
+                    console.log("login failed:", err);
+                  }
                 }}
-              />
-              Log out
+              >
+                Log out
+              </button>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

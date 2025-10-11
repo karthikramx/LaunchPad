@@ -33,7 +33,8 @@ const data = {
   user: {
     name: "shadcn",
     email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    avatar:
+      "https://media.licdn.com/dms/image/v2/D5635AQHAZzxGtKTVXA/profile-framedphoto-shrink_200_200/B56Zm.ZowoKAAY-/0/1759836015952?e=1760770800&v=beta&t=BioJT7qH1RDtTouNtKqYOo1N_LhIQgJ8wR1I0UN8Vf8",
   },
   teams: [
     {
