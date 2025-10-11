@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export function LoginForm({
   className,
@@ -46,6 +47,10 @@ export function LoginForm({
                 await login(email, password);
                 console.log("Login Successful");
                 router.push("/");
+                toast("User Logged In!", {
+                  description: "You have been logged in!",
+                  duration: 5000,
+                });
               } catch (err) {
                 console.log("login failed:", err);
               }
