@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 // import { toast } from "sonner";
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
@@ -39,8 +40,13 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
         <form
           onSubmit={async (e) => {
             e.preventDefault();
-            await signup(email, password, userName);
-            router.push("/");
+            const response = await signup(email, password, userName);
+            if (response.user) {
+              toast("Sign up successful!");
+              router.push("/");
+            } else if (!response.user) {
+              toast("Failed to Sign you up :/");
+            }
           }}
         >
           <FieldGroup>

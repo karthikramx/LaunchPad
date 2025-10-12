@@ -28,9 +28,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { resolve } from "path";
 import { toast } from "sonner";
-import { resolveNaptr } from "dns";
 
 export function NavUser({
   user,
