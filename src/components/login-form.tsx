@@ -43,16 +43,12 @@ export function LoginForm({
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              try {
-                await login(email, password);
-                console.log("Login Successful");
+              const response = await login(email, password);
+              if (!response.error) {
                 router.push("/");
-                toast("User Logged In!", {
-                  description: "You have been logged in!",
-                  duration: 5000,
-                });
-              } catch (err) {
-                console.log("login failed:", err);
+              } else if (response.error) {
+                console.log("From the login component, raise toast there");
+                toast("Login Failed, Please check your credentials");
               }
             }}
           >
