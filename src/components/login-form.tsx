@@ -45,6 +45,7 @@ export function LoginForm({
               e.preventDefault();
               const response = await login(email, password);
               if (!response.error) {
+                toast("Login Successful");
                 router.push("/");
               } else if (response.error) {
                 console.log("From the login component, raise toast there");
