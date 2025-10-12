@@ -2,6 +2,7 @@
 
 "use client";
 
+import Navbar from "@/components/navbar";
 import Dashboard from "./dashboard/page";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";

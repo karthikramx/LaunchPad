@@ -26,14 +26,15 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="w-full flex items-center justify-between px-6 py-4 bg-white dark:bg-gray-900 shadow-sm">
+    <nav className="w-full flex items-center justify-between pl-14 pr-4 py-2 bg-white dark:bg-gray-900 shadow-sm">
       {/* Logo Section */}
+
       <div className="flex items-center space-x-2">
         <Image
           src="/rocket.png"
           alt="App Logo"
-          width={40}
-          height={40}
+          width={30}
+          height={30}
           className="cursor-pointer"
           onClick={() => router.push("/")}
         />
@@ -44,6 +45,8 @@ export default function Navbar() {
           LaunchPad
         </span>
       </div>
+
+      <div className="flex-1" />
 
       {/* Auth Button */}
       <div>
