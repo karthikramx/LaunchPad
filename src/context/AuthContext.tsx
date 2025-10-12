@@ -70,10 +70,10 @@ export function AuthProvider({ children }) {
   // User Logout
   const logout = async () => {
     try {
-      const response = await signOut(auth);
-      return { resp: response };
+      await signOut(auth);
+      return { resp: true, error: null };
     } catch (error) {
-      return { error };
+      return { resp: null, error };
     }
   };
 
@@ -81,10 +81,10 @@ export function AuthProvider({ children }) {
   const forgotPassword = async (email: string) => {
     try {
       const response = await sendPasswordResetEmail(auth, email);
-      return { resp: response };
+      return { resp: response, error: null };
     } catch (error) {
       console.log("Failed to Send Forgot Password Email");
-      return { error };
+      return { resp: null, error: error };
     }
   };
 

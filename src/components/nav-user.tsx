@@ -28,6 +28,9 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { resolve } from "path";
+import { toast } from "sonner";
+import { resolveNaptr } from "dns";
 
 export function NavUser({
   user,
@@ -103,21 +106,19 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={async () => {
+                const response = await logout();
+                if (response.resp) {
+                  toast("User Logged Out");
+                  router.push("/login");
+                } else if (!response.resp) {
+                  toast("Failed to logout user");
+                }
+              }}
+            >
               <LogOut />
-              <button
-                onClick={async () => {
-                  try {
-                    await logout();
-                    console.log("Logout Successful");
-                    router.push("/login");
-                  } catch (err) {
-                    console.log("login failed:", err);
-                  }
-                }}
-              >
-                Log out
-              </button>
+              Log out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
