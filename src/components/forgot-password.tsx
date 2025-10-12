@@ -34,7 +34,6 @@ export default function ForgotPassword() {
             e.preventDefault();
             try {
               const response = await forgotPassword(email);
-              console.log("Response from Function:", response);
               console.log("Password Reset Email Sent");
             } catch (err) {
               console.log("Error sending password reset email:", err);

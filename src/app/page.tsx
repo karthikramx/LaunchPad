@@ -17,9 +17,6 @@ export default function Home() {
 
   if (!user) return null;
 
-  console.log("Trying to log user!");
-  console.log(user);
-
   return (
     <Dashboard>
       {

@@ -12,7 +12,13 @@ import {
 } from "firebase/auth";
 import { Spinner } from "@/components/ui/spinner";
 
-const AuthContext = createContext(undefined);
+const AuthContext = createContext({
+  user: null,
+  login: async () => {},
+  signup: async () => {},
+  logout: async () => {},
+  forgotpassword: async () => {},
+});
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -57,10 +63,9 @@ export function AuthProvider({ children }) {
         email,
         password
       );
-      const user = userCredential.user;
       // updating the profile with display name
-      await updateProfile(user, { displayName: name });
-      return { user: user, error: null };
+      await updateProfile(userCredential.user, { displayName: name });
+      return { user: userCredential.user, error: null };
     } catch (error) {
       console.log("Signup Failed:", error);
       return { user: null, error };
@@ -87,6 +92,10 @@ export function AuthProvider({ children }) {
       return { resp: null, error: error };
     }
   };
+
+  // consoling user
+  // this is from context
+  console.log("User value from Context, ", user);
 
   // Only render after hydration and Firebase state is ready
   if (!hydrated || loading)
