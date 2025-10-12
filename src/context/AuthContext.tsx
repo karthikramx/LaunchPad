@@ -32,24 +32,63 @@ export function AuthProvider({ children }) {
     return () => unsubscribe();
   }, []);
 
-  // Expose actions
-  const login = (email: string, password: string) =>
-    signInWithEmailAndPassword(auth, email, password);
+  // Authentication Functions
+
+  // User Login
+  const login = async (email: string, password: string) => {
+    try {
+      const userCredentials = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      return { user: userCredentials.user, error: null };
+    } catch (error) {
+      console.log("Login failed:", error);
+      return { user: null, error };
+    }
+  };
+
+  // User Signup
   const signup = async (email: string, password: string, name: string) => {
-    const userCredential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-    const user = userCredential.user;
-    // updating the profile with display name
-    await updateProfile(user, { displayName: name });
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const user = userCredential.user;
+      // updating the profile with display name
+      await updateProfile(user, { displayName: name });
+      return { user: user, error: null };
+    } catch (error) {
+      console.log("Signup Failed:", error);
+      return { user: null, error };
+    }
   };
-  const logout = () => signOut(auth);
-  const forgotPassword = (email: string) => {
-    sendPasswordResetEmail(auth, email);
+
+  // User Logout
+  const logout = async () => {
+    try {
+      const response = await signOut(auth);
+      return { resp: response };
+    } catch (error) {
+      return { error };
+    }
   };
-  // Only render after hydration and Firebase state ready
+
+  // User Forgot Password
+  const forgotPassword = async (email: string) => {
+    try {
+      const response = await sendPasswordResetEmail(auth, email);
+      return { resp: response };
+    } catch (error) {
+      console.log("Failed to Send Forgot Password Email");
+      return { error };
+    }
+  };
+
+  // Only render after hydration and Firebase state is ready
   if (!hydrated || loading)
     return (
       <div className="flex items-center justify-center min-h-screen">
